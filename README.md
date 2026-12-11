@@ -37,7 +37,7 @@ Buka `http://localhost:3000`. Secara default aplikasi memakai SQLite di `databas
 
 Project sudah memiliki `netlify.toml` dan Netlify Function untuk menjalankan Express. Deploy membutuhkan:
 
-1. Repository GitHub berisi source project (repository perlu dibuat dan diunggah oleh pemilik project).
+1. Repository GitHub berisi source project: `https://github.com/Aimannnabil/splitmate-web`.
 2. Database PostgreSQL hosted, misalnya dari Neon atau Supabase.
 3. Site di Netlify yang dihubungkan ke repository tersebut.
 4. Environment variables di pengaturan Netlify:
@@ -47,7 +47,7 @@ Project sudah memiliki `netlify.toml` dan Netlify Function untuk menjalankan Exp
 
 Netlify akan memakai Node.js 20, menjalankan `npm test`, lalu membangun function dari `netlify/functions`. Tabel PostgreSQL dibuat oleh Sequelize saat function pertama dijalankan. Database SQLite lokal dan datanya tidak ikut di-deploy; database hosted akan mulai kosong.
 
-Belum ada site atau database yang dibuat dan belum ada source yang diunggah. Jangan bagikan connection string database kepada orang lain. Aplikasi belum memiliki login atau pembatasan akses, sehingga siapa pun yang membuka URL publik dapat melihat, mengubah, dan menghapus sesi. Gunakan hanya data yang boleh dibagikan atau tambahkan proteksi akses sebelum membagikan URL publik.
+Setelah environment variables diubah, lakukan deploy ulang agar Netlify Functions memuat konfigurasi terbaru. Jangan bagikan connection string database kepada orang lain. Aplikasi belum memiliki login atau pembatasan akses, sehingga siapa pun yang membuka URL publik dapat melihat, mengubah, dan menghapus sesi. Gunakan hanya data yang boleh dibagikan atau tambahkan proteksi akses sebelum membagikan URL publik.
 
 ## Struktur Database
 
