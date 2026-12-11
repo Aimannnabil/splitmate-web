@@ -1,7 +1,22 @@
 require('./algorithms.test');
 
 const assert = require('assert').strict;
+const fs = require('fs');
+const os = require('os');
+const path = require('path');
 const { spawnSync } = require('child_process');
+const resolveProjectRoot = require('../config/projectRoot');
+
+const temporaryRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'splitmate-netlify-root-'));
+const functionDirectory = path.join(temporaryRoot, 'netlify', 'functions');
+fs.mkdirSync(path.join(functionDirectory, 'views', 'pages'), { recursive: true });
+fs.mkdirSync(path.join(functionDirectory, 'public'));
+fs.mkdirSync(path.join(temporaryRoot, 'views', 'pages'), { recursive: true });
+fs.mkdirSync(path.join(temporaryRoot, 'public'));
+fs.writeFileSync(path.join(temporaryRoot, 'views', 'pages', 'error.ejs'), '');
+assert.equal(resolveProjectRoot(functionDirectory, functionDirectory), temporaryRoot);
+fs.rmSync(temporaryRoot, { recursive: true, force: true });
+console.log('PASS Netlify function locates project assets outside its bundle directory');
 
 function checkDatabaseDialect(env, expectedDialect, label) {
   const result = spawnSync(process.execPath, ['-e', "const { sequelize } = require('./config/database'); process.stdout.write(sequelize.getDialect()); sequelize.close();"], {

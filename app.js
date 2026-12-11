@@ -2,14 +2,13 @@ const path = require('path');
 const express = require('express');
 const expressLayouts = require('express-ejs-layouts');
 const fs = require('fs');
+const resolveProjectRoot = require('./config/projectRoot');
 const { sequelize } = require('./models');
 const routes = require('./routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const projectRoot = process.env.NETLIFY === 'true'
-  ? path.resolve(__dirname, '..', '..')
-  : __dirname;
+const projectRoot = resolveProjectRoot(__dirname, process.cwd());
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(projectRoot, 'views'));
