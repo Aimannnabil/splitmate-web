@@ -7,7 +7,9 @@ const routes = require('./routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const projectRoot = process.env.NETLIFY === 'true' ? process.cwd() : __dirname;
+const projectRoot = process.env.NETLIFY === 'true'
+  ? path.resolve(__dirname, '..', '..')
+  : __dirname;
 
 app.set('view engine', 'ejs');
 app.set('views', path.join(projectRoot, 'views'));
