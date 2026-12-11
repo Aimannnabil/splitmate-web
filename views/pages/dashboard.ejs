@@ -1,0 +1,35 @@
+<div class="page-heading">
+  <div><span class="eyebrow">Split Bill</span><h1>Dashboard</h1></div>
+  <button class="btn btn-primary" type="button" onclick="document.getElementById('createSession').showModal()">Buat Split Bill Baru</button>
+</div>
+
+<section class="stats-grid">
+  <article class="stat-card"><span>Total Sesi</span><strong><%= sessions.length %></strong></article>
+  <article class="stat-card"><span>Sesi Terbaru</span><strong><%= sessions.length ? sessions[0].sessionName : '-' %></strong></article>
+</section>
+
+<section class="panel">
+  <div class="panel-heading"><div><span class="eyebrow">Riwayat</span><h2>Sesi Split Bill</h2></div></div>
+  <div class="session-grid">
+    <% sessions.forEach(function(item) { %>
+      <a class="session-card" href="/sessions/<%= item.id %>">
+        <div class="session-card-top"><span class="session-icon">S</span><span><%= item.memberCount %> anggota</span></div>
+        <h3><%= item.sessionName %></h3>
+        <strong>Rp <%= item.subtotal.toLocaleString('id-ID') %></strong>
+        <small>Subtotal pesanan</small>
+        <div class="session-card-footer"><span><%= item.updatedAt.toISOString().slice(0,10) %></span><span>Buka &rarr;</span></div>
+      </a>
+    <% }) %>
+    <% if (!sessions.length) { %>
+      <div class="empty-state">Belum ada sesi. Buat Split Bill pertama Anda.</div>
+    <% } %>
+  </div>
+</section>
+
+<dialog id="createSession" class="modal">
+  <form method="POST" action="/sessions" class="form-grid modal-form">
+    <div class="modal-heading"><div><span class="eyebrow">Sesi baru</span><h2>Buat Split Bill</h2></div><button type="button" class="icon-button" onclick="document.getElementById('createSession').close()">x</button></div>
+    <label>Nama sesi<input name="sessionName" required maxlength="120" placeholder="Contoh: Makan Bareng Anak Industri"></label>
+    <button class="btn btn-primary" type="submit">Buat Sesi</button>
+  </form>
+</dialog>

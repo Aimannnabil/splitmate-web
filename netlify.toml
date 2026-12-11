@@ -1,0 +1,18 @@
+[build]
+  command = "npm test"
+  publish = "public"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  external_node_modules = ["ejs", "express", "express-ejs-layouts", "pg", "sequelize", "serverless-http", "sqlite3"]
+  included_files = ["views/**", "public/**"]
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true

@@ -1,0 +1,20 @@
+{
+  "name": "splitmate",
+  "version": "1.0.0",
+  "description": "Restaurant bill splitting based on each person's orders",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node app.js",
+    "test": "node test/run-tests.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-ejs-layouts": "^2.5.1",
+    "pg": "8.13.1",
+    "sequelize": "^6.37.5",
+    "serverless-http": "^3.2.0",
+    "sqlite3": "^5.1.7"
+  }
+}

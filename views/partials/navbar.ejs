@@ -1,0 +1,10 @@
+<nav class="topbar">
+  <% if (typeof session !== 'undefined' && session) { %>
+    <button class="mobile-menu" type="button" onclick="document.querySelector('.sidebar').classList.toggle('open')">Menu</button>
+    <div>
+      <strong><%= session.sessionName %></strong>
+    </div>
+  <% } else { %>
+    <a class="brand" href="/"><span class="brand-mark">S</span><span>SplitMate</span></a>
+  <% } %>
+</nav>

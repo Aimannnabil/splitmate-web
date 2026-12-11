@@ -1,0 +1,47 @@
+<div class="page-heading">
+  <div><span class="eyebrow">Hasil perhitungan</span><h1><%= session.sessionName %></h1></div>
+  <div class="heading-actions">
+    <button class="btn btn-secondary" type="button" onclick="window.print()">Cetak Tagihan</button>
+    <a class="btn btn-secondary" href="/sessions/<%= session.id %>/export.csv">Unduh CSV</a>
+    <a class="btn btn-primary" href="/">Kembali ke Dashboard</a>
+  </div>
+</div>
+
+<section class="result-grid">
+  <% memberResults.forEach(function(item) { %>
+    <article class="panel member-result">
+      <div class="member-result-heading">
+        <span class="member-avatar"><%= item.member.memberName.charAt(0).toUpperCase() %></span>
+        <div><span>Pembayaran</span><strong><%= item.member.memberName %></strong></div>
+        <strong class="member-total">Rp <%= item.total.toLocaleString('id-ID') %></strong>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pesanan</th><th>Qty</th><th>Harga</th><th>Subtotal</th></tr></thead>
+          <tbody>
+            <% item.orders.forEach(function(order) { %>
+              <tr><td><%= order.itemName %></td><td><%= order.quantity %></td><td>Rp <%= order.unitPrice.toLocaleString('id-ID') %></td><td>Rp <%= order.subtotal.toLocaleString('id-ID') %></td></tr>
+            <% }) %>
+            <% if (!item.orders.length) { %><tr><td colspan="4" class="empty-state">Tidak memiliki pesanan.</td></tr><% } %>
+          </tbody>
+        </table>
+      </div>
+      <div class="result-breakdown">
+        <div><span>Subtotal pesanan</span><strong>Rp <%= item.subtotal.toLocaleString('id-ID') %></strong></div>
+        <div><span>Pajak</span><strong>Rp <%= item.tax.toLocaleString('id-ID') %></strong></div>
+        <div><span>Service charge</span><strong>Rp <%= item.service.toLocaleString('id-ID') %></strong></div>
+        <div><span>Diskon</span><strong>- Rp <%= item.discount.toLocaleString('id-ID') %></strong></div>
+        <div><span>Biaya tambahan</span><strong>Rp <%= item.additional.toLocaleString('id-ID') %></strong></div>
+      </div>
+    </article>
+  <% }) %>
+</section>
+
+<section class="panel grand-total">
+  <div><span>Total seluruh subtotal</span><strong>Rp <%= result.subtotal.toLocaleString('id-ID') %></strong></div>
+  <div><span>Total pajak</span><strong>Rp <%= result.tax.toLocaleString('id-ID') %></strong></div>
+  <div><span>Total service charge</span><strong>Rp <%= result.service.toLocaleString('id-ID') %></strong></div>
+  <div><span>Total diskon</span><strong>- Rp <%= result.discount.toLocaleString('id-ID') %></strong></div>
+  <div><span>Total biaya tambahan</span><strong>Rp <%= result.additional.toLocaleString('id-ID') %></strong></div>
+  <div class="grand-total-final"><span>Grand Total</span><strong>Rp <%= result.grandTotal.toLocaleString('id-ID') %></strong></div>
+</section>

@@ -1,0 +1,11 @@
+<aside class="sidebar">
+  <a class="brand" href="/">
+    <span class="brand-mark">S</span><span>SplitMate</span>
+  </a>
+  <nav class="side-nav">
+    <a class="<%= activePage === 'dashboard' ? 'active' : '' %>" href="/">Dashboard</a>
+    <a class="<%= activePage === 'session' ? 'active' : '' %>" href="/sessions/<%= session.id %>">Atur Pesanan</a>
+    <a href="/sessions/<%= session.id %>/result">Hasil Split Bill</a>
+  </nav>
+  <a class="sidebar-home" href="/">Keluar ke Beranda</a>
+</aside>

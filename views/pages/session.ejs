@@ -1,0 +1,109 @@
+<div class="page-heading">
+  <div><span class="eyebrow">Sesi Split Bill</span><h1><%= session.sessionName %></h1></div>
+  <div class="heading-actions">
+    <a class="btn btn-secondary" href="/sessions/<%= session.id %>/result">Lihat Hasil</a>
+    <form method="POST" action="/sessions/<%= session.id %>/delete" onsubmit="return confirm('Hapus seluruh sesi ini beserta pesanan dan pengaturannya?')">
+      <button class="btn btn-danger" type="submit">Hapus Sesi</button>
+    </form>
+  </div>
+</div>
+
+<section class="stats-grid">
+  <article class="stat-card"><span>Anggota</span><strong><%= members.length %></strong></article>
+  <article class="stat-card"><span>Jumlah Pesanan</span><strong><%= orders.length %></strong></article>
+  <article class="stat-card"><span>Subtotal</span><strong>Rp <%= subtotal.toLocaleString('id-ID') %></strong></article>
+</section>
+
+<section class="session-layout">
+  <aside class="panel member-panel">
+    <div class="panel-heading"><h2>Anggota</h2></div>
+    <form method="POST" action="/sessions/<%= session.id %>/members" class="inline-form">
+      <input name="memberName" required maxlength="100" placeholder="Nama anggota">
+      <button class="btn btn-primary" type="submit">Tambah</button>
+    </form>
+    <div class="member-list">
+      <% members.forEach(function(member) { %>
+        <div class="member-row">
+          <span class="member-avatar"><%= member.memberName.charAt(0).toUpperCase() %></span>
+          <strong><%= member.memberName %></strong>
+          <form method="POST" action="/sessions/<%= session.id %>/members/<%= member.id %>/delete" onsubmit="return confirm('Hapus anggota ini?')">
+            <button class="text-danger" type="submit">Hapus</button>
+          </form>
+        </div>
+      <% }) %>
+      <% if (!members.length) { %><div class="empty-state">Belum ada anggota.</div><% } %>
+    </div>
+  </aside>
+
+  <div>
+    <article class="panel">
+      <div class="panel-heading"><h2>Tambah Pesanan</h2></div>
+      <form method="POST" action="/sessions/<%= session.id %>/orders" class="order-form">
+        <label>Nama pesanan<input name="itemName" required maxlength="120" placeholder="Nasi goreng"></label>
+        <label>Harga satuan<input name="unitPrice" type="number" min="0" step="1" required></label>
+        <label>Kuantitas<input name="quantity" type="number" min="1" step="1" value="1" required></label>
+        <label>Pemesan<select name="memberId" required <%= !members.length ? 'disabled' : '' %>>
+          <% members.forEach(function(member) { %><option value="<%= member.id %>"><%= member.memberName %></option><% }) %>
+        </select></label>
+        <button class="btn btn-primary" type="submit" <%= !members.length ? 'disabled' : '' %>>Tambah Pesanan</button>
+      </form>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading"><h2>Daftar Pesanan</h2><strong>Rp <%= subtotal.toLocaleString('id-ID') %></strong></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Pesanan</th><th>Pemesan</th><th>Harga</th><th>Qty</th><th>Subtotal</th><th>Aksi</th></tr></thead>
+          <tbody>
+            <% orders.forEach(function(order) { %>
+              <tr>
+                <td><strong><%= order.itemName %></strong></td>
+                <td><%= order.Member.memberName %></td>
+                <td>Rp <%= order.unitPrice.toLocaleString('id-ID') %></td>
+                <td><%= order.quantity %></td>
+                <td>Rp <%= order.subtotal.toLocaleString('id-ID') %></td>
+                <td>
+                  <button class="text-link" type="button" onclick="document.getElementById('editOrder<%= order.id %>').showModal()">Edit</button>
+                  <form method="POST" action="/sessions/<%= session.id %>/orders/<%= order.id %>/delete" onsubmit="return confirm('Hapus pesanan ini?')">
+                    <button class="text-danger" type="submit">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+              <dialog id="editOrder<%= order.id %>" class="modal">
+                <form method="POST" action="/sessions/<%= session.id %>/orders/<%= order.id %>/edit" class="form-grid modal-form">
+                  <div class="modal-heading"><h2>Edit Pesanan</h2><button type="button" class="icon-button" onclick="document.getElementById('editOrder<%= order.id %>').close()">x</button></div>
+                  <label>Nama pesanan<input name="itemName" required value="<%= order.itemName %>"></label>
+                  <label>Harga satuan<input name="unitPrice" type="number" min="0" required value="<%= order.unitPrice %>"></label>
+                  <label>Kuantitas<input name="quantity" type="number" min="1" required value="<%= order.quantity %>"></label>
+                  <label>Pemesan<select name="memberId"><% members.forEach(function(member) { %><option value="<%= member.id %>" <%= member.id === order.memberId ? 'selected' : '' %>><%= member.memberName %></option><% }) %></select></label>
+                  <button class="btn btn-primary" type="submit">Simpan Perubahan</button>
+                </form>
+              </dialog>
+            <% }) %>
+            <% if (!orders.length) { %><tr><td colspan="6" class="empty-state">Belum ada pesanan.</td></tr><% } %>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-heading"><div><span class="eyebrow">Pengaturan</span><h2>Komponen Tagihan</h2></div></div>
+      <form method="POST" action="/sessions/<%= session.id %>/settings" class="settings-grid">
+        <div class="setting-row">
+          <label>Pajak<select name="taxType"><option value="percent" <%= settings.taxType === 'percent' ? 'selected' : '' %>>Persentase (%)</option><option value="nominal" <%= settings.taxType === 'nominal' ? 'selected' : '' %>>Nominal (Rp)</option></select></label>
+          <label>Nilai<input name="taxValue" type="number" min="0" step="1" value="<%= settings.taxValue %>" required></label>
+        </div>
+        <div class="setting-row">
+          <label>Service charge<select name="serviceType"><option value="percent" <%= settings.serviceType === 'percent' ? 'selected' : '' %>>Persentase (%)</option><option value="nominal" <%= settings.serviceType === 'nominal' ? 'selected' : '' %>>Nominal (Rp)</option></select></label>
+          <label>Nilai<input name="serviceValue" type="number" min="0" step="1" value="<%= settings.serviceValue %>" required></label>
+        </div>
+        <div class="setting-row">
+          <label>Diskon<select name="discountType"><option value="percent" <%= settings.discountType === 'percent' ? 'selected' : '' %>>Persentase (%)</option><option value="nominal" <%= settings.discountType === 'nominal' ? 'selected' : '' %>>Nominal (Rp)</option></select></label>
+          <label>Nilai<input name="discountValue" type="number" min="0" step="1" value="<%= settings.discountValue %>" required></label>
+        </div>
+        <label>Biaya tambahan (Rp)<input name="additionalCost" type="number" min="0" step="1" value="<%= settings.additionalCost %>" required></label>
+        <button class="btn btn-primary" type="submit" <%= !members.length ? 'disabled' : '' %>>Hitung &amp; Lihat Hasil</button>
+      </form>
+    </article>
+  </div>
+</section>
