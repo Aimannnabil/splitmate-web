@@ -1,6 +1,6 @@
 # SplitMate
 
-SplitMate adalah aplikasi web untuk membagi tagihan restoran berdasarkan pesanan setiap orang. Pesanan dimasukkan manual; aplikasi menghitung subtotal, pajak, service charge, diskon, biaya tambahan, dan total akhir setiap anggota.
+SplitMate adalah aplikasi web untuk membagi restoran berdasarkan pesanan setiap orang. Pesanan dimasukkan manual; aplikasi menghitung subtotal, pajak, service charge, diskon, biaya tambahan, dan total akhir setiap anggota.
 
 ## Fitur
 
